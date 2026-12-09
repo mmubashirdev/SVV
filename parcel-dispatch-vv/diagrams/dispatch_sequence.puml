@@ -1,0 +1,17 @@
+@startuml dispatch_sequence
+title DispatchParcel Sequence
+actor Staff
+participant "Dispatch System" as S
+database "Parcel DB" as DB
+Staff -> S : DispatchParcel(parcelId)
+S -> DB : load parcel, assignment, collection point
+alt status = READY_FOR_DISPATCH AND not damaged AND collection point available
+  S -> DB : status = DISPATCHED
+  S --> Staff : Dispatch confirmation (ID) <= 5 s
+else any precondition fails
+  S --> Staff : Error, dispatch blocked <= 2 s
+  opt damaged or collection point unavailable
+    S -> DB : record exception, status = EXCEPTION
+  end
+end
+@enduml
