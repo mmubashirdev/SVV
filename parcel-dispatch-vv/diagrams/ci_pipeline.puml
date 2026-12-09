@@ -1,0 +1,18 @@
+@startuml ci_pipeline
+title CI Validation Pipeline
+start
+:Code Checkout;
+:Build;
+if (Build OK?) then (yes)
+  :Automated Tests;
+  if (Tests pass?) then (yes)
+    :Report / Evidence Generation;
+    :Evidence register updated\n(Approval: Pending review);
+  else (no)
+    :Stop, log failure, block release;
+  endif
+else (no)
+  :Stop, log failure, block release;
+endif
+stop
+@enduml
