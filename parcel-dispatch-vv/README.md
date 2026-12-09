@@ -1,6 +1,4 @@
-# Parcel Dispatch — Verification & Validation Project
-
-A complete V&V exercise for a parcel dispatch management system, covering requirements analysis, formal state modeling, behavioral verification, and continuous validation evidence.
+# Parcel Dispatch
 
 ## Folder Structure
 
