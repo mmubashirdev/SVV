@@ -1,0 +1,16 @@
+@startuml counterexample_trace
+title Counterexample: A1 violated (damaged parcel dispatched)
+participant "Staff" as U
+participant "Faulty System" as S
+U -> S : 1. CreateRequest(P1)
+S --> U : REQUESTED
+U -> S : 2. AcceptParcel(P1)
+S --> U : ACCEPTED
+U -> S : 3. AssignCollectionPoint(P1, CP1)
+S --> U : READY_FOR_DISPATCH
+U -> S : 4. MarkDamaged(P1)
+note right of S : damaged = true\nstatus stays READY_FOR_DISPATCH (bug)
+U -> S : 5. DispatchParcel(P1)
+S --> U : DISPATCHED
+note over S : A1 violated:\ndamaged(P1) AND status(P1) = DISPATCHED
+@enduml
