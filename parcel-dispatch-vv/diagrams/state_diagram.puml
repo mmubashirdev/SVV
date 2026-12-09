@@ -1,0 +1,12 @@
+@startuml state_diagram
+title Parcel State Transition Diagram
+hide empty description
+[*] --> REQUESTED : CreateRequest [valid details]
+REQUESTED --> ACCEPTED : AcceptParcel
+ACCEPTED --> READY_FOR_DISPATCH : AssignCollectionPoint\n[available, no other active assignment]
+READY_FOR_DISPATCH --> DISPATCHED : DispatchParcel\n/ issue confirmation
+ACCEPTED --> EXCEPTION : ReportDamage / CollectionPointUnavailable\n/ record exception
+READY_FOR_DISPATCH --> EXCEPTION : ReportDamage / CollectionPointUnavailable\n/ record exception
+EXCEPTION --> ACCEPTED : ResolveException\n[not damaged, collection point available]
+DISPATCHED --> [*]
+@enduml
